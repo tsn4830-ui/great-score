@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-Hant-TW"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>GREAT Score｜葛瑞夫茲氏症停藥後復發風險評估</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f7fc;color:#22253f;font:15px/1.6 Arial,"PingFang TC","Microsoft JhengHei","Noto Sans CJK TC",sans-serif;--p:#604acb;--line:#e5e6f0;--muted:#636b84}
+main,nav{width:min(1100px,92%);margin:auto}
+header{background:white;border-bottom:1px solid var(--line)}
+nav,.flex,h2,button,a,.box,.choice,.row,footer{display:flex;align-items:center;gap:9px}
+nav{height:72px;gap:26px}
+strong{font-size:22px;letter-spacing:-.6px;margin-right:auto}
+svg{flex:none}
+a,button,summary,select,.choice{cursor:pointer}
+a,button{color:var(--p);font:inherit;font-weight:600;text-decoration:none;border:none;background:none;padding:0}
+nav a{color:#494e69;font-size:14px}
+button:hover,a:hover{text-decoration:underline}
+nav button{border:1px solid #d9d6f1;padding:8px 16px;border-radius:9px;font-size:14px}
+.hero{position:relative;isolation:isolate;padding:38px 0 32px}
+.art{position:absolute;z-index:-1;right:0;top:0;height:100%;width:40%}
+h1{font-size:clamp(26px,3.1vw,39px);line-height:1.35;letter-spacing:.02em;margin:0 0 10px}
+p{margin:0;color:var(--muted)}
+.hero p{font-size:16px}
+.grid{display:grid;grid-template-columns:1.15fr 1fr;gap:24px}
+section,details{background:white;border:1px solid var(--line);border-radius:20px;box-shadow:0 5px 22px #28255206;padding:26px 30px}
+h2{font-size:21px;margin:0 auto 0 0}
+.icon{background:#efedff;color:var(--p);display:grid;place-items:center;width:38px;height:38px;border-radius:12px}
+.flex button{font-size:14px}
+#clear{color:var(--muted);margin-left:8px}
+form{margin-top:20px;border-top:1px solid var(--line)}
+label,.label{display:block;font-weight:bold;margin:18px 0 7px}
+small{font-size:13px;font-weight:400;color:var(--muted)}
+output{float:right;color:var(--p);font-size:14px}
+.box,.choice{border:1px solid #d9dcea;border-radius:10px;height:48px;padding:0 15px;color:var(--muted)}
+.box:focus-within,.choice:has(:checked){border-color:var(--p);box-shadow:0 0 0 3px #6341ed0c}
+input,select{font:inherit;font-size:16px;background:white;color:#262744}
+input:not([type=radio]){width:100%;min-width:0;outline:none;border:0;padding:0}
+input::placeholder{color:#9399ae}
+select{border:none;border-left:1px solid var(--line);padding-left:12px;color:var(--p);font-size:15px}
+.choice{margin:0;flex:1;color:#454761;font-weight:500;justify-content:center}
+.choice:has(:checked){background:#f5f3ff;color:var(--p)}
+input[type=radio]{margin:0;accent-color:var(--p);width:17px;height:17px}
+.help{font-size:13px;margin-top:5px}
+.error{color:#af2847;font-size:14px}
+footer{margin-top:20px;color:var(--muted);font-size:13px}
+.gauge{width:252px;margin:18px auto 8px;position:relative;text-align:center}
+.gauge svg{display:block;width:100%}
+.center{position:absolute;inset:auto 0 0;color:var(--muted);font-size:14px}
+#score{font:bold 50px/1.15 Arial;color:#292640}
+#result{text-align:center;background:#f4f3fe;color:#5747ab;padding:13px 4px;border-radius:11px;font-weight:bold;margin:16px 0 22px}
+#result b{font-size:22px;margin-left:10px}
+.row{padding:11px 12px;border-radius:8px;display:grid;grid-template-columns:1.4fr 1fr .7fr}
+.row span:last-child{text-align:right;font-weight:bold}
+.head{font-size:13px;color:var(--muted);border-bottom:1px solid var(--line);border-radius:0}
+.row i{display:inline-block;width:10px;height:10px;margin-right:9px;border-radius:50%;background:var(--c)}
+.active{background:#f1efff;font-weight:bold;outline:1px solid #ddd6ff}
+.note{margin-top:12px;font-size:13px;line-height:1.75}
+details{margin:18px 0;padding:19px 28px;border-radius:14px}
+summary{font-size:17px;font-weight:bold;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'＋';float:right;color:var(--p)}
+[open] summary:after{content:'−'}
+details p,li{margin-top:12px}
+ol{padding-left:22px}
+li a{display:inline;overflow-wrap:anywhere}
+main{padding-bottom:35px}
+@media(max-width:880px){.grid{grid-template-columns:1fr}main,nav{max-width:620px}.art{display:none}.hero{padding:25px 0}nav{gap:12px;height:62px}nav button{padding:7px}strong{font-size:18px}section,details{padding:20px}.grid{gap:16px}}
+@media(max-width:500px){nav a svg,nav button span{display:none}nav{gap:9px}.hero p{font-size:14px}.flex button{font-size:13px;gap:4px}#clear{margin:0}h2{font-size:18px}.row{padding:10px 4px}.choice{padding:0 4px;font-size:14px}.icon{width:31px;height:31px}.flex{gap:7px}section{padding:18px 15px}.head{font-size:12px}}
+@media print{main>a,nav button,nav a,button,details,.art,footer{display:none}.grid{display:block}section{padding:12px;break-inside:avoid}.hero{padding:10px 0}label,.label{margin:4px 0}.box,.choice{height:30px}.gauge{width:205px}.row{padding:4px}#result{margin:5px}body{background:white}}
+</style>
+<header><nav>
+<svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#6550d5"/><path fill="#fff" d="M19 18C9 1 5 11 10 26Q13 35 18 26V22H22V26Q27 35 30 26C35 11 31 1 21 18Z"/></svg>
+<strong>GREAT Score</strong>
+<a href="#refs" onclick="document.querySelector('#refs').open=true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 6Q8 3 2 4V19Q8 18 12 21Q16 18 22 19V4Q16 3 12 6V21"/></svg>參考文獻</a>
+<button onclick="print()" aria-label="列印評估"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 8V3H18V8M6 17H2V8H22V17H18M6 14H18V22H6Z M17 11H19"/></svg><span>列印評估</span></button>
+</nav></header>
+<main>
+<div class="hero"><h1>甲亢停藥後復發風險評估</h1><p>適用於初診葛瑞夫茲氏症（Graves’ disease）的成人，請輸入治療前資料。</p>
+<svg class="art" viewBox="0 0 420 150" aria-hidden="true"><defs>
+<linearGradient id="fade"><stop stop-color="#a492ee" stop-opacity="0"/><stop offset=".55" stop-color="#9982ef"/><stop offset="1" stop-color="#b6a4fa" stop-opacity="0"/></linearGradient>
+<linearGradient id="lobe" x2=".75" y2="1"><stop stop-color="#d4caff"/><stop offset=".45" stop-color="#ab98f7"/><stop offset="1" stop-color="#6953d3"/></linearGradient>
+<path id="wing" d="M-5 3C-14-27-33-55-48-45C-62-34-50 12-43 28C-33 53-17 53-12 29L-9 17Q-6 13 0 14V2Z"/>
+</defs><g id="waves" fill="none" stroke="url(#fade)" opacity=".43"/>
+<g transform="translate(259 74)" fill="url(#lobe)"><circle r="68" fill="#eae6fe" opacity=".65"/><circle r="61" fill="none" stroke="#fff" stroke-dasharray="3 4"/><use href="#wing"/><use href="#wing" transform="scale(-1 1)"/><path d="M-10 0Q0 6 10 0V18Q0 13-10 18" fill="#846de0"/><path d="M-44-29Q-43-1-32 20M43-29Q43-3 33 17" fill="none" stroke="#ffffff80" stroke-width="3" stroke-linecap="round"/></g><g fill="#ab9cef"><circle cx="155" cy="47" r="4"/><circle cx="355" cy="91" r="5"/><circle cx="183" cy="113" r="3"/><path d="M345 21l2 8 8 2-8 2-2 8-2-8-8-2 8-2z"/></g></svg></div>
+<div class="grid">
+<section><div class="flex"><h2><span class="icon"><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a8 6 0 0 1 16 0v2Z"/></svg></span>病人資料</h2>
+<button id="demo">填入範例</button><button id="clear">↺ 清除</button></div>
+<form autocomplete="off" onsubmit="return false">
+<label for="age">初診年齡<output></output></label><div class="box"><input id="age" inputmode="numeric" placeholder="輸入年齡">歲</div><div class="error"></div>
+<label for="ft">游離甲狀腺素 FT4<output></output></label><div class="box"><input id="ft" inputmode="decimal" placeholder="輸入 FT4 數值"><select id="unit" aria-label="FT4 單位"><option>pmol/L</option><option>ng/dL</option></select></div><div class="error"></div>
+<label for="tb">TSH 受體抗體 TBII<output></output></label><div class="box"><input id="tb" inputmode="decimal" placeholder="輸入 TBII 數值">IU/L</div><div class="error"></div>
+<p class="help">請確認為 TBII 結合型檢測，勿直接代入 TSI 或抑制百分比。</p>
+<div class="label" id="goiter">甲狀腺腫大分級 <small>原研究 WHO 分級</small><output></output></div>
+<div class="flex" role="radiogroup" aria-labelledby="goiter"><label class="choice"><input type="radio" name="grade" value="0">第 0–I 級</label><label class="choice"><input type="radio" name="grade" value="2">第 II–III 級</label></div>
+</form>
+<footer><svg width="17" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2L3 6V11Q3 18 12 22Q21 18 21 11V6Z M8 12L11 15L16 9"/></svg>資料僅在此瀏覽器計算，本站不儲存或上傳。</footer>
+</section>
+<section><h2><span class="icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M1 12H6L10 3L14 21L18 12H23"/></svg></span>評估結果</h2>
+<div aria-live="polite"><div class="gauge"><svg viewBox="0 0 252 139" aria-hidden="true"><g fill="none" stroke-width="16" stroke-linecap="round"><path stroke="#49bca7" d="M12 126A114 114 0 0 1 61 32.35"/><path stroke="#efb653" d="M79 22.15A114 114 0 0 1 173 22.15"/><path stroke="#ee8584" d="M191 32.35A114 114 0 0 1 240 126"/></g><circle id="marker" cx="12" cy="126" r="8" fill="#25213e" stroke="white" stroke-width="3" visibility="hidden"/></svg>
+<div class="center">GREAT Score<div><span id="score">–</span> / 6</div></div></div>
+<div id="result">請填寫完整資料以查看結果</div></div>
+<div class="row head"><span>風險分級</span><span>總分</span><span>2 年復發率</span></div>
+<div class="row risk" style="--c:#49bca7"><span><i></i>Class I　低</span><span>0–1 分</span><span>16%</span></div>
+<div class="row risk" style="--c:#efb653"><span><i></i>Class II　中</span><span>2–3 分</span><span>44%</span></div>
+<div class="row risk" style="--c:#ee8584"><span><i></i>Class III　高</span><span>4–6 分</span><span>68%</span></div>
+<p class="note">復發率來自原始研究中停用抗甲狀腺藥物後 2 年的群體觀察結果。個人風險可能不同，請與醫師討論，勿自行停藥。</p>
+</section></div>
+<details><summary>計分方式與臨床限制</summary>
+<p>GREAT（Graves’ Recurrent Events After Therapy）使用首次發病、開始抗甲狀腺藥物前的數據。原研究治療 1 年後停藥，追蹤 2 年。請勿以停藥當下的數值替代初診資料。</p>
+<ul><li>年齡小於 40 歲加 1 分，40 歲以上為 0 分。</li><li>FT4 ≥ 40 pmol/L 加 1 分，低於此值為 0 分。ng/dL 乘以 12.87 換算成 pmol/L，換算後直接比較。切換單位會清空 FT4，請重新輸入。</li><li>TBII 低於 6 為 0 分，6 至未滿 20 加 1 分，20 以上加 2 分。文獻表列 U/L，請確認檢驗標準及單位可比後再輸入。</li><li>甲狀腺腫第 0–I 級為 0 分，第 II–III 級加 2 分。原分級的第 II 級為頭部正常位置時明顯可見，第 III 級為遠處可見。請由醫師分級，勿用超音波體積直接替代。</li></ul>
+<p>瑞士 741 人外部驗證研究的 Class I、II、III 復發率分別為 33.8%、59.4%、73.6%。研究族群、療程與追蹤時間不同，百分比不宜直接套用。停藥前仍須綜合甲狀腺功能、TSH 受體抗體及臨床病程評估。</p></details>
+<details id="refs"><summary>參考文獻</summary><ol>
+<li>原始研究 · Vos XG, et al. Predicting the Risk of Recurrence Before the Start of Antithyroid Drug Therapy in Patients With Graves’ Hyperthyroidism. J Clin Endocrinol Metab. 2016;101:1381–1389. <a href="https://doi.org/10.1210/jc.2015-3644" target="_blank" rel="noopener">DOI 10.1210/jc.2015-3644 ↗</a></li>
+<li>計分表 · Wiersinga WM. Graves’ Disease: Can It Be Cured? Endocrinol Metab (Seoul). 2019;34:29–38. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6435849/" target="_blank" rel="noopener">全文與表 1 ↗</a></li>
+<li>外部驗證 · Struja T, et al. External validation of the GREAT score to predict relapse risk in Graves’ disease: results from a multicenter, retrospective study with 741 patients. Eur J Endocrinol. 2017;176:413–419. <a href="https://doi.org/10.1530/EJE-16-0986" target="_blank" rel="noopener">DOI 10.1530/EJE-16-0986 ↗</a></li></ol></details>
+<a style="justify-content:center;font-size:14px" href="index.html" download="GREAT-Score.html">下載離線版 HTML ↓</a></main>
+<script>
+const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
+for(let i=0;i<18;i++)$('#waves').innerHTML+='<path d="M0 '+(50+i*4)+' C140 '+(168-i*5)+' 135 '+(2+i*4)+' 255 75 S365 '+(13+i*5)+' 430 '+(41+i*4)+'"/>';
+const form=$('form'),fields=[$('#age'),$('#ft'),$('#tb')],unit=$('#unit');
+function update(){
+ const pts=fields.map((f,i)=>{
+ const s=f.value.trim(),n=Number(s);
+ const valid=/^(?:\d+\.?\d*|\.\d+)$/.test(s)&&Number.isFinite(n)&&[Number.isInteger(n)&&n>=18&&n<=120,n>0&&Number.isFinite(n*12.87),n>=0][i];
+ all('.error')[i].textContent=s&&!valid?['限成人，請輸入 18 至 120 歲的整數','請輸入大於 0 的數值','請輸入 0 或正數'][i]:'';
+ f.setAttribute('aria-invalid',!!s&&!valid);
+ return valid?[+(n<40),+(n*(unit.selectedIndex?12.87:1)>=40),n>=20?2:+(n>=6)][i]:null;
+ });
+ pts.push(form.elements.grade.value===''?null:+form.elements.grade.value);
+ all('output').forEach((o,i)=>o.textContent=pts[i]===null?'':pts[i]+' 分');
+ const ready=!pts.includes(null),sum=pts.reduce((a,b)=>a+b,0),k=!ready?-1:sum<2?0:sum<4?1:2;
+ $('#score').textContent=ready?sum:'–';
+ $('#marker').setAttribute('visibility',ready?'visible':'hidden');
+ $('#marker').setAttribute('transform','rotate('+[30,90,150][Math.max(0,k)]+' 126 126)');
+ all('.risk').forEach((r,i)=>r.classList.toggle('active',i===k));
+ $('#result').innerHTML=ready?['低','中','高'][k]+'風險組 · 停藥後 2 年復發率 <b>'+[16,44,68][k]+'%</b>':'請填寫完整資料以查看結果';
+}
+form.oninput=e=>{if(e.target===unit)$('#ft').value='';update()};
+$('#clear').onclick=()=>{form.reset();update()};
+$('#demo').onclick=()=>{form.reset();fields.forEach((f,i)=>f.value=[35,45,8][i]);form.elements.grade.value='0';update()};
+window.onpageshow=update;
+</script></html>
