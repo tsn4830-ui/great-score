@@ -67,6 +67,36 @@ main{padding-bottom:35px}
 @media(max-width:880px){.grid{grid-template-columns:1fr}main,nav{max-width:620px}.art{display:none}.hero{padding:25px 0}nav{gap:12px;height:62px}nav button{padding:7px}strong{font-size:18px}section,details{padding:20px}.grid{gap:16px}}
 @media(max-width:500px){nav a svg,nav button span{display:none}nav{gap:9px}.hero p{font-size:14px}.flex button{font-size:13px;gap:4px}#clear{margin:0}h2{font-size:18px}.row{padding:10px 4px}.choice{padding:0 4px;font-size:14px}.icon{width:31px;height:31px}.flex{gap:7px}section{padding:18px 15px}.head{font-size:12px}}
 @media print{main>a,nav button,nav a,button,details,.art,footer{display:none}.grid{display:block}section{padding:12px;break-inside:avoid}.hero{padding:10px 0}label,.label{margin:4px 0}.box,.choice{height:30px}.gauge{width:205px}.row{padding:4px}#result{margin:5px}body{background:white}}
+[hidden]{display:none!important}
+.modes{display:flex;gap:5px;background:#eaeaf6;border-radius:14px;padding:5px;margin-bottom:22px}
+.modes button{flex:1;justify-content:center;padding:11px 0;color:#5e607b;border-radius:10px;font-size:16px}
+.modes button[aria-pressed=true]{background:white;color:var(--p);box-shadow:0 2px 6px #21194212}
+.modes em{font:600 12px Arial;opacity:.78}
+#follow section{min-width:0}
+.pair,.record,.labs{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+.record{grid-template-columns:1.25fr 1fr 28px;align-items:center;margin:10px 0}
+.record button{font-size:23px;justify-content:center;color:var(--muted)}
+#follow input,#follow select{width:100%;min-width:0;max-width:100%;font-size:15px;border:1px solid #d9dcea;border-radius:9px;padding:8px;height:43px;color:#292640}
+#follow input:focus,#follow select:focus{outline:2px solid var(--p)}
+#follow [aria-invalid=true]{border-color:#ca3443}
+#follow label{min-width:0;font-size:14px;margin:14px 0 0}
+#follow label>*{margin-top:6px}
+#follow .labs{grid-template-columns:repeat(3,1fr);margin-bottom:10px}
+#add{border:1px dashed #b5abec;border-radius:9px;width:100%;padding:8px;justify-content:center;background:#faf9ff}
+#chart{display:block;width:100%;margin:12px 0}
+#insight,#review{background:#f5f3ff;border-radius:12px;padding:16px;margin:14px 0 0}
+#review{background:#edf8f7}
+#follow p{font-size:14px;margin-top:7px}
+#follow b{color:#44348c}
+#follow hr{border:0;border-top:1px solid var(--line);margin:18px 0 12px}
+#follow h3{font-size:16px;margin:0}
+#follow .error{margin:6px 0}
+#follow svg text{font:13px Arial;fill:#59617b}
+#follow .mini{font-size:13px}
+#sample{color:#9d5521}
+#reset{font-size:14px;margin:20px auto}
+@media(max-width:550px){.modes em{display:none}.modes button{font-size:15px}#follow .pair{gap:6px}.record{grid-template-columns:1.55fr 1fr 22px;gap:5px}#follow select,#follow input{padding:5px;font-size:14px}#follow .labs{gap:5px}#follow label{font-size:13px}}
+@media print{.modes button[aria-pressed=false],#follow button,#reset{display:none}.modes{margin:0}#follow section{break-inside:auto}#chart{max-width:350px}#follow label,.record{margin:3px 0}#follow input,#follow select{height:32px;padding:2px}#follow .record{break-inside:avoid}#insight,#review{break-inside:avoid}}
 </style>
 <header><nav>
 <svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#6550d5"/><path fill="#fff" d="M19 18C9 1 5 11 10 26Q13 35 18 26V22H22V26Q27 35 30 26C35 11 31 1 21 18Z"/></svg>
@@ -82,7 +112,34 @@ main{padding-bottom:35px}
 <path id="wing" d="M-5 3C-14-27-33-55-48-45C-62-34-50 12-43 28C-33 53-17 53-12 29L-9 17Q-6 13 0 14V2Z"/>
 </defs><g id="waves" fill="none" stroke="url(#fade)" opacity=".43"/>
 <g transform="translate(259 74)" fill="url(#lobe)"><circle r="68" fill="#eae6fe" opacity=".65"/><circle r="61" fill="none" stroke="#fff" stroke-dasharray="3 4"/><use href="#wing"/><use href="#wing" transform="scale(-1 1)"/><path d="M-10 0Q0 6 10 0V18Q0 13-10 18" fill="#846de0"/><path d="M-44-29Q-43-1-32 20M43-29Q43-3 33 17" fill="none" stroke="#ffffff80" stroke-width="3" stroke-linecap="round"/></g><g fill="#ab9cef"><circle cx="155" cy="47" r="4"/><circle cx="355" cy="91" r="5"/><circle cx="183" cy="113" r="3"/><path d="M345 21l2 8 8 2-8 2-2 8-2-8-8-2 8-2z"/></g></svg></div>
-<div class="grid">
+<div class="modes" role="group" aria-label="評估模式">
+<button aria-pressed="true"><em>01</em>初診</button><button aria-pressed="false"><em>02</em>治療中</button><button aria-pressed="false"><em>03</em>停藥前</button>
+</div>
+<div autocomplete="off" id="follow" class="grid" hidden>
+<section>
+<div class="flex"><h2><span class="icon">↗</span>TRAb 追蹤</h2><button id="example">填入範例</button><button id="wipe">清除追蹤</button></div>
+<p class="mini">兩個追蹤模式共用資料。請使用同一檢驗方法與單位，勿混用 TSI、百分比或不同實驗室的結果。</p>
+<p id="sample" hidden>使用虛構範例中，輸入個案前請先清除追蹤。</p>
+<div class="pair"><label>陽性界值（IU/L）<input id="cut" inputmode="decimal" placeholder="依檢驗報告"></label><label>陽性判定<select id="op"><option>≥ 界值</option><option>＞ 界值</option></select></label></div>
+<div class="record"><label>抽血日期</label><label>TRAb（IU/L）</label></div>
+<div id="records"></div>
+<button id="add">＋ 新增檢驗紀錄</button>
+<div id="err" class="error" role="alert"></div>
+<hr><h3>最近一次門診</h3>
+<div class="pair"><label>已治療月數<input id="months" inputmode="numeric" placeholder="完整月數"></label><label>目前用藥<select id="drug"><option value="">請選擇</option><option>Methimazole</option><option>Carbimazole</option><option>PTU</option><option>其他</option></select></label></div>
+<div id="labs" class="labs"></div>
+<p class="mini">依最近一次檢驗報告的參考區間選擇。請確認最新 TRAb 仍能反映目前狀況。</p>
+<footer>所有數值僅在本頁計算，重新整理後清除。</footer>
+</section>
+<section>
+<h2><span class="icon">∿</span>TRAb 動態趨勢</h2>
+<p id="last"></p>
+<svg id="chart" viewBox="0 0 400 230" role="img" aria-label="TRAb 濃度隨時間變化"></svg>
+<p class="mini" id="legend"></p>
+<div aria-live="polite"><div id="insight"></div><div id="review"></div></div>
+<p class="note">僅供成人葛瑞夫茲氏症門診討論。懷孕、備孕或特殊療程請另由專科醫師評估。請勿自行減藥或停藥。</p>
+</section></div>
+<div class="grid" id="baseline">
 <section><div class="flex"><h2><span class="icon"><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a8 6 0 0 1 16 0v2Z"/></svg></span>病人資料</h2>
 <button id="demo">填入範例</button><button id="clear">↺ 清除</button></div>
 <form autocomplete="off" onsubmit="return false">
@@ -105,14 +162,26 @@ main{padding-bottom:35px}
 <div class="row risk" style="--c:#ee8584"><span><i></i>Class III　高</span><span>4–6 分</span><span>68%</span></div>
 <p class="note">復發率來自原始研究中停用抗甲狀腺藥物後 2 年的群體觀察結果。個人風險可能不同，請與醫師討論，勿自行停藥。</p>
 </section></div>
-<details><summary>計分方式與臨床限制</summary>
+<button id="reset">清除三種模式的全部資料</button>
+<details id="method"><summary>如何解讀 TRAb 趨勢與停藥前評估</summary>
+<p>圖上每一點代表一次抽血，橫軸依實際日距排列，連線僅供閱讀。陽性判定取自你設定的界值與比較方式。報告若只列「小於」或「大於」某值，請勿把界限當成實測值。灰區結果請與檢驗室確認。</p>
+<p>Jin 等人（2024）以完整療程資料區分平穩轉陰、波動與持續陽性。本站至少需要三次檢驗才提示可能型態，依序檢查是否全部陽性、轉陰後再陽性，或由陽性逐步下降至陰性。三筆是本站顯示規則，未經獨立驗證。零星採樣無法排除兩次抽血間的波動。</p>
+<p>該回溯研究共 1,235 人。治療超過 24 個月者，波動或持續陽性相較平穩轉陰與較高復發風險相關。治療 12–24 個月者，調整其他變項後，趨勢分型未顯示獨立預測能力。療程較長本身不代表造成復發。</p>
+<p>依 2018 ETA 指引，成人使用 Methimazole 常在治療 12–18 個月後，綜合 TSH 與 TRAb 是否正常評估停藥。若 TRAb 持續偏高，需與醫師討論後續治療及複檢。停藥後首年應密切追蹤，此後至少每年追蹤。TSH 在治療初期可能持續受抑制，應同時看 FT4、T3。</p>
+<p>治療中及停藥前僅整理檢驗趨勢和待確認事項，沒有套用初診 GREAT 分數或估算個人復發百分比。參見文獻 4–7。</p></details>
+<details id="greatInfo"><summary>初診計分方式與臨床限制</summary>
 <p>GREAT（Graves’ Recurrent Events After Therapy）使用首次發病、開始抗甲狀腺藥物前的數據。原研究治療 1 年後停藥，追蹤 2 年。請勿以停藥當下的數值替代初診資料。</p>
 <ul><li>年齡小於 40 歲加 1 分，40 歲以上為 0 分。</li><li>FT4 ≥ 40 pmol/L 加 1 分，低於此值為 0 分。ng/dL 乘以 12.87 換算成 pmol/L，換算後直接比較。切換單位會清空 FT4，請重新輸入。</li><li>TBII 低於 6 為 0 分，6 至未滿 20 加 1 分，20 以上加 2 分。文獻表列 U/L，請確認檢驗標準及單位可比後再輸入。</li><li>甲狀腺腫第 0–I 級為 0 分，第 II–III 級加 2 分。原分級的第 II 級為頭部正常位置時明顯可見，第 III 級為遠處可見。請由醫師分級，勿用超音波體積直接替代。</li></ul>
 <p>瑞士 741 人外部驗證研究的 Class I、II、III 復發率分別為 33.8%、59.4%、73.6%。研究族群、療程與追蹤時間不同，百分比不宜直接套用。停藥前仍須綜合甲狀腺功能、TSH 受體抗體及臨床病程評估。</p></details>
 <details id="refs"><summary>參考文獻</summary><ol>
 <li>原始研究 · Vos XG, et al. Predicting the Risk of Recurrence Before the Start of Antithyroid Drug Therapy in Patients With Graves’ Hyperthyroidism. J Clin Endocrinol Metab. 2016;101:1381–1389. <a href="https://doi.org/10.1210/jc.2015-3644" target="_blank" rel="noopener">DOI 10.1210/jc.2015-3644 ↗</a></li>
 <li>計分表 · Wiersinga WM. Graves’ Disease: Can It Be Cured? Endocrinol Metab (Seoul). 2019;34:29–38. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6435849/" target="_blank" rel="noopener">全文與表 1 ↗</a></li>
-<li>外部驗證 · Struja T, et al. External validation of the GREAT score to predict relapse risk in Graves’ disease: results from a multicenter, retrospective study with 741 patients. Eur J Endocrinol. 2017;176:413–419. <a href="https://doi.org/10.1530/EJE-16-0986" target="_blank" rel="noopener">DOI 10.1530/EJE-16-0986 ↗</a></li></ol></details>
+<li>外部驗證 · Struja T, et al. External validation of the GREAT score to predict relapse risk in Graves’ disease: results from a multicenter, retrospective study with 741 patients. Eur J Endocrinol. 2017;176:413–419. <a href="https://doi.org/10.1530/EJE-16-0986" target="_blank" rel="noopener">DOI 10.1530/EJE-16-0986 ↗</a></li>
+<li>動態分型 · Jin M, et al. Dynamic Risk Model for the Medical Treatment of Graves’ Hyperthyroidism according to Treatment Duration. Endocrinol Metab (Seoul). 2024. <a target="_blank" rel="noopener" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11375307/">全文 ↗</a></li>
+<li>長期追蹤 · Long-term follow-up result of antithyroid drug treatment of Graves’ hyperthyroidism in a large cohort. Eur Thyroid J. 2023. <a target="_blank" rel="noopener" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10083656/">全文 ↗</a></li>
+<li>停藥前評估 · Kahaly GJ, et al. 2018 European Thyroid Association Guideline for the Management of Graves’ Hyperthyroidism. Eur Thyroid J. 2018. <a target="_blank" rel="noopener" href="https://doi.org/10.1159/000490384">DOI 10.1159/000490384 ↗</a></li>
+<li>美國甲狀腺學會指引 · Ross DS, et al. 2016 American Thyroid Association Guidelines for Diagnosis and Management of Hyperthyroidism and Other Causes of Thyrotoxicosis. Thyroid. 2016. <a target="_blank" rel="noopener" href="https://doi.org/10.1089/thy.2016.0229">DOI 10.1089/thy.2016.0229 ↗</a></li>
+</ol></details>
 <a style="justify-content:center;font-size:14px" href="index.html" download="GREAT-Score.html">下載離線版 HTML ↓</a></main>
 <script>
 const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
@@ -139,4 +208,127 @@ form.oninput=e=>{if(e.target===unit)$('#ft').value='';update()};
 $('#clear').onclick=()=>{form.reset();update()};
 $('#demo').onclick=()=>{form.reset();fields.forEach((f,i)=>f.value=[35,45,8][i]);form.elements.grade.value='0';update()};
 window.onpageshow=update;
+let mode=0;
+const tabs=all('.modes button'),intro=$('.hero p'),first=intro.textContent;
+const names=['TSH','FT4','T3'];
+$('#labs').innerHTML=names.map(n=>'<label>'+n+'<select><option>未知</option><option>正常</option><option>偏高</option><option>偏低</option></select></label>').join('');
+tabs.forEach((t,k)=>t.onclick=()=>{
+ mode=k;
+ tabs.forEach((el,j)=>el.setAttribute('aria-pressed',j===k));
+ $('#baseline').hidden=$('#greatInfo').hidden=!!k;
+ $('#follow').hidden=$('#method').hidden=!k;
+ intro.textContent=[first,'追蹤成人葛瑞夫茲氏症治療期間的 TRAb 變化，搭配甲狀腺功能判讀。','整理療程、最新甲狀腺功能與 TRAb，供停藥前與醫師討論。'][k];
+ assess();
+});
+const today=new Date();
+const day=new Date(+today-today.getTimezoneOffset()*60000).toISOString().slice(0,10);
+function addRecord(date='',value=''){
+ const r=document.createElement('div');
+ r.className='record';
+ r.innerHTML='<input autocomplete="off" type="date" aria-label="抽血日期" max="'+day+'"><input autocomplete="off" inputmode="decimal" placeholder="數值" aria-label="TRAb IU/L"><button aria-label="刪除這筆">×</button>';
+ r.children[0].value=date;r.children[1].value=value;
+ r.lastChild.onclick=()=>{r.remove();if(!$('#records').children.length)addRecord();assess()};
+ $('#records').append(r);
+}
+function clearFollow(){
+ $('#records').replaceChildren();
+ $('#sample').hidden=true;
+ all('#follow select').forEach(e=>e.selectedIndex=0);
+ $('#cut').value=$('#months').value='';
+ addRecord();addRecord();assess();
+}
+$('#wipe').onclick=clearFollow;
+$('#reset').onclick=()=>{if(confirm('確定清除初診及所有追蹤資料？')){$('#clear').click();clearFollow()}};
+$('#example').onclick=()=>{
+ if(all('#follow input').some(e=>e.value)||all('#follow select').some(e=>e.selectedIndex)){
+ if(!confirm('填入範例會取代目前追蹤資料，是否繼續？'))return;
+ }
+ clearFollow();$('#sample').hidden=false;
+ $('#records').replaceChildren();
+ ['2022-01-04','2022-06-10','2023-01-07','2023-09-02','2024-03-04'].forEach((d,i)=>addRecord(d,[12,5.4,1.2,3.7,1.1][i]));
+ $('#cut').value='1.75';$('#months').value='26';$('#drug').selectedIndex=1;
+ all('#labs select').forEach(s=>s.selectedIndex=1);assess();
+};
+$('#add').onclick=()=>{addRecord();$('#records').lastChild.firstChild.focus()};
+$('#follow').oninput=assess;
+$('#follow').onchange=assess;
+function draw(data,limit){
+ const chart=$('#chart'),last=data.at(-1);
+ const max=Math.max(limit||0,...data.map(d=>d.v))||1;
+ const top=max*1.15;
+ const x=d=>data.length===1?212:52+320*(d.t-data[0].t)/(last.t-data[0].t);
+ const y=v=>190-158*v/top;
+ let svg='<text x="10" y="16">IU/L</text>';
+ for(let i=0;i<=4;i++){
+ const v=max*i/4,h=y(v);
+ svg+='<path stroke="#e6e6f2" d="M52 '+h+'H372"/><text x="46" text-anchor="end" y="'+(h+4)+'">'+Number(v.toPrecision(3))+'</text>';
+ }
+ if(!last)svg+='<rect x="67" y="80" width="288" height="44" rx="10" fill="#f6f5ff"/><text x="211" y="107" text-anchor="middle">輸入日期與 TRAb 後顯示趨勢</text>';
+ else{
+ if(limit)svg+='<path stroke="#b46a28" stroke-width="2" stroke-dasharray="6 4" d="M52 '+y(limit)+'H372"/>';
+ const points=data.map(d=>x(d)+','+y(d.v)).join(' ');
+ svg+='<polygon points="'+x(data[0])+',190 '+points+' '+x(last)+',190" fill="#7664d918"/><polyline points="'+points+'" fill="none" stroke="#6750cd" stroke-width="3" stroke-linejoin="round"/>';
+ data.forEach((d,i)=>{
+ svg+='<circle cx="'+x(d)+'" cy="'+y(d.v)+'" r="5" fill="#6750cd" stroke="white" stroke-width="2"><title>'+d.date+' · '+d.v+' IU/L</title></circle>';
+ if(!i||d===last||data.length<=5&&data.every(q=>q===d||Math.abs(x(q)-x(d))>72))
+ svg+='<text x="'+x(d)+'" y="216" text-anchor="middle">'+d.date.slice(2).replaceAll('-','/')+'</text>';
+ });
+ }
+ chart.innerHTML=svg;
+ $('#legend').textContent=last?'紫點為 TRAb（年/月/日）'+(limit?'，橙色虛線為陽性界值 '+limit+' IU/L。':'。請填寫陽性界值以判讀結果。'):'';
+ $('#last').textContent=last?'最新 '+last.date+'　'+last.v+' IU/L'+(limit?(last.pos?' · 陽性':' · 陰性'):''):'';
+ chart.setAttribute('aria-label',data.map(d=>d.date+' '+d.v+' IU/L').join('，')||'尚無可用資料');
+}
+function assess(){
+ const numeric=s=>/^(?:\d+\.?\d*|\.\d+)$/.test(s)&&Number.isFinite(+s*2);
+ const cut=$('#cut').value.trim(),limit=numeric(cut)&&+cut>0?+cut:null;
+ let errors=[],data=[],dates=new Set();
+ const issue=(e,msg)=>{errors.push(msg);e.setAttribute('aria-invalid','true')};
+ all('#follow input').forEach(e=>e.removeAttribute('aria-invalid'));
+ if(cut&&!limit)issue($('#cut'),'界值需為正數。');
+ const m=$('#months').value.trim(),months=m===''?null:Number(m);
+ if(m&&(!/^\d+$/.test(m)||months>1440))issue($('#months'),'請確認完整月數（0–1440）。');
+ all('#records .record').forEach((r,i)=>{
+ const [a,b]=r.children,date=a.value,s=b.value.trim(),v=+s;
+ if(!date&&!s&&!a.validity.badInput)return;
+ const n='第 '+(i+1)+' 筆';
+ if(!date||date>day)return issue(a,n+'請輸入有效且不晚於今天的日期。');
+ if(dates.has(date))return issue(a,n+'日期重複，請確認單日結果。');
+ dates.add(date);
+ if(!numeric(s))return issue(b,n+'請輸入非負數值。');
+ data.push({date,t:a.valueAsNumber,v,pos:$('#op').selectedIndex?v>limit:v>=limit});
+ });
+ $('#err').textContent=errors.join(' ');
+ if(errors.length)data=[];
+ data.sort((a,b)=>a.t-b.t);
+ draw(data,limit);
+ const last=data.at(-1),ready=last&&limit;
+ const block=(id,title,body)=>{$(id).replaceChildren();for(const [tag,text] of [['b',title],['p',body]]){const e=document.createElement(tag);e.textContent=text;$(id).append(e)}};
+ let pattern='等待追蹤資料',info='請輸入相同檢驗方法的 TRAb 數值與陽性界值。';
+ if(errors.length){pattern='暫停判讀';info='請修正標示的欄位。'}
+ else if(ready){
+ const positive=data.every(d=>d.pos),negative=data.every(d=>!d.pos);
+ const rebound=data.some((d,i)=>i&&d.pos&&!data[i-1].pos);
+ const smooth=data[0].pos&&!last.pos&&data.every((d,i)=>!i||d.v<=data[i-1].v);
+ pattern=data.length<3?'資料不足以分型':positive?'目前各次皆陽性':negative?'目前各次皆陰性':rebound?'波動訊號 · 陰性後再轉陽':smooth?'逐步下降至陰性':'曾轉陰，變化不規則';
+ info=data.length<3?'至少三次檢驗才提示趨勢。單次檢驗可作為停藥前討論依據。':'共 '+data.length+' 次檢驗。'+(months>24&&(positive||rebound)?'在治療超過 24 個月的研究族群，完整療程呈持續陽性或波動型者，復發風險較平穩轉陰者高。':months>24?'請結合完整療程判讀，陰性仍有復發可能。':'治療 12–24 個月的研究族群中，分型未顯示獨立預測能力。')+'〔4、5〕';
+ }
+ block('#insight',pattern,info);
+ const labs=all('#labs select').map(e=>e.selectedIndex);
+ let title=mode===2?'停藥前檢核':'治療中追蹤',notes=[];
+ if(errors.length){$('#review').hidden=true;return}
+ $('#review').hidden=false;
+ if(labs.some(i=>i>1))notes.push(names.filter((_,i)=>labs[i]>1).join('、')+' 異常，請先由醫師評估。若治療初期僅 TSH 偏低，可能是恢復較慢。');
+ if(labs.includes(0))notes.push('尚缺 '+names.filter((_,i)=>!labs[i]).join('、')+' 的判讀。');
+ if(labs.every(i=>i===1))notes.push('本次 TSH、FT4、T3 均正常，仍需確認是否持續穩定。');
+ if(mode===2){
+ if(!ready)notes.push('請補齊近期 TRAb 與判定界值。');
+ else notes.push(last.pos?'最近 TRAb 陽性，提示停藥後復發風險可能較高，請討論後續療程與複檢。':'最近 TRAb 陰性，屬較有利訊號，仍不能排除復發。');
+ if(months===null||!$('#drug').value)notes.push('請確認治療月數與藥物。');
+ else if($('#drug').selectedIndex===1)notes.push(months<12?'尚未達成人常規 Methimazole 療程的 12 個月。':'已達常規評估時間，是否停藥仍需醫師確認。');
+ else notes.push('請由醫師依藥物與實際療程評估停藥時機。');
+ }else notes.push('用藥中檢驗正常可能反映藥物控制，無法單憑此點確認緩解。');
+ block('#review',title,notes.join('')+'〔6、7〕');
+}
+clearFollow();
 </script></html>
